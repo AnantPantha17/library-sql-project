@@ -4,8 +4,9 @@
 
 -- Creating DATABASE
 
-Create Database Library;
-Use Library;
+DROP DATABASE IF EXISTS Library;
+CREATE DATABASE Library;
+USE Library;
 
 Create Table Members (
 MemberId Int Primary Key,
@@ -78,9 +79,8 @@ select * from borrows;
 
 
 -- =====================================================
--- LIBRARY DATABASE - QUESTIONS AND CORRECTED ANSWERS (MySQL)
+-- SQL QUERIES (Q1 - Q30)
 -- =====================================================
--- Note: Q5 (update) and Q6 (delete) change the data, so run in order.
 
 USE Library;
 
@@ -199,7 +199,7 @@ WHERE Price > (SELECT AVG(Price) FROM Books);
 -- AuthorName, and Price of books by joining the Books and Authors tables. Then write
 -- a query to retrieve all records from the BookDetails view.
 
-CREATE VIEW BookDetails AS
+CREATE OR REPLACE VIEW BookDetails AS
 SELECT Books.Bookname AS Title, Authors.AuthorName, Books.Price
 FROM Books
 JOIN Authors ON Books.AuthorId = Authors.AuthorId;
